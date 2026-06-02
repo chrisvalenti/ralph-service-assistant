@@ -1,0 +1,24 @@
+[Unit]
+Description=Ralph Slack bot guardian
+Documentation=file:{{RALPH_ROOT_URL}}/docs/runbook.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory={{RALPH_ROOT_SYSTEMD}}
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 scripts/ralph_guardian.py supervise --interval 30 --max-supervisor-age 90
+Restart=always
+RestartSec=10
+StartLimitIntervalSec=300
+StartLimitBurst=10
+KillSignal=SIGTERM
+TimeoutStopSec=20
+
+# Ralph Guardian keeps the supervisor alive; the supervisor keeps Watchman alive;
+# Watchman keeps Socket Mode alive. This systemd layer keeps Guardian alive after
+# crashes, logouts, and host restarts.
+
+[Install]
+WantedBy=default.target

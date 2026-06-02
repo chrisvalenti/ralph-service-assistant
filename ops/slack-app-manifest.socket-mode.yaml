@@ -1,0 +1,44 @@
+_metadata:
+  major_version: 1
+display_information:
+  name: Ralph
+  description: Find likely fixes, docs, owners, and next steps for support issues
+  background_color: "#0B0F0C"
+features:
+  app_home:
+    home_tab_enabled: false
+    messages_tab_enabled: true
+    messages_tab_read_only_enabled: false
+  bot_user:
+    display_name: Ralph
+    always_online: false
+  slash_commands:
+    - command: /ralph
+      description: Find likely fixes, docs, owners, and next steps for support issues
+      usage_hint: "<ticket text, error, symptom, or incident context>"
+      should_escape: true
+oauth_config:
+  scopes:
+    bot:
+      - commands
+      - chat:write
+      - app_mentions:read
+      - im:history
+      - users:read
+      - users:read.email
+      - files:read
+      - mpim:history
+      - channels:history
+settings:
+  event_subscriptions:
+    bot_events:
+      - app_mention
+      - message.im
+      - message.mpim
+      - message.channels
+  interactivity:
+    is_enabled: true
+  is_hosted: false
+  org_deploy_enabled: true
+  socket_mode_enabled: true
+  token_rotation_enabled: false
